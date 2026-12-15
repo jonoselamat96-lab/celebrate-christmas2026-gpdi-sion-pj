@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Natal — GPdI Jemaat Sion Pakujaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream-bg: #fdf6e7;
+      --cream-card: #fffaf0;
+      --gold-primary: #d9c036;
+      --gold-dark: #9a6b1e;
+      --gold-light: #f3e29c;
+      --navy-gpdi: #000080;
+      --sky-blue: #5151db;
+      --dark-red: #8b0000;
+      --text-main: #3d2814;
+      --text-muted: #6e5236;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Atkinson Hyperlegible', sans-serif;
+      background: radial-gradient(circle at top, #fff8e7 0%, #f1dca7 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 12px 60px;
+      overflow-x: hidden;
+    }
+
+    /* Cover Overlay */
+    #cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at center, #fff9eb 0%, #edd18c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #cover-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-box {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(255, 252, 245, 0.97);
+      border: 2px solid var(--gold-primary);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 35px rgba(139, 90, 20, 0.22);
+    }
+
+    .cover-logo {
+      width: 108px;
+      height: auto;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .cover-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      color: var(--gold-dark);
+      line-height: 1.1;
+      margin: 12px 0 8px;
+    }
+
+    .guest-badge {
+      margin: 20px auto;
+      padding: 14px 18px;
+      background: #fdf6e2;
+      border: 1px dashed var(--gold-dark);
+      border-radius: 14px;
+    }
+
+    .guest-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .guest-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark-red);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #b8862d 0%, #e5c453 50%, #9e6d1c 100%);
+      color: #fff;
+      font-family: 'Atkinson Hyperlegible', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(154, 107, 30, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(154, 107, 30, 0.45);
+    }
+
+    /* Main Container */
+    .invitation-wrapper {
+      max-width: 520px;
+      width: 100%;
+      background: var(--cream-card);
+      border: 2px solid var(--gold-primary);
+      border-radius: 26px;
+      box-shadow: 0 18px 45px rgba(120, 80, 20, 0.18);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-ornament {
+      background: linear-gradient(180deg, #f7e6b5 0%, rgba(255, 250, 240, 0) 100%);
+      padding: 28px 20px 12px;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      display: inline-block;
+      background: transparent;
+      padding: 10px 16px;
+      border-radius: 66px;
+      box-shadow: 0 4px 14px rgba(235, 235, 235, 0.08);
+      margin-bottom: 5px;
+    }
+
+    .logo-wrap img {
+      width: 116px;
+      height: auto;
+      display: block;
+    }
+
+    .church-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.4px;
+    }
+
+    .jemaat-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-gpdi);
+      margin-top: 2px;
+    }
+
+    .hero-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.6rem;
+      color: var(--gold-dark);
+      line-height: 1.08;
+      margin: 14px 0 6px;
+      text-shadow: 0 2px 6px rgba(217, 192, 54, 0.35);
+    }
+
+    .verse-box {
+      padding: 0 24px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .verse-text {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .verse-ref {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--dark-red);
+      margin-top: 2px;
+    }
+
+    /* Speaker Section */
+ .speaker-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px; /* Jarak antar foto kiri dan kanan */
+  margin: 20px 0;
+  flex-wrap: wrap; /* Otomatis turun ke bawah jika dibuka di layar HP yang sempit */
+}
+
+.speaker-photo-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 180px; /* Lebar masing-masing kolom, bisa disesuaikan */
+}
+
+.speaker-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+.speaker-label {
+  background-color: #9e6b55; /* Warna kapsul label */
+  color: #ffffff;
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.speaker-photo {
+  width: 160px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin-bottom: 12px;
+}
+
+.speaker-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+    /* Event Details */
+    .details-card {
+      margin: 0 20px 20px;
+      padding: 18px 20px;
+      background: #ffffff;
+      border: 1px solid #ead39c;
+      border-radius: 18px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: ;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px dashed #eedbb0;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-icon {
+      font-size: 1.2rem;
+      min-width: 26px;
+      text-align: center;
+    }
+
+    .detail-label {
+      font-weight: 700;
+      min-width: 112px;
+      color: var(--gold-dark);
+    }
+
+    .detail-value {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 0 20px 22px;
+    }
+
+    .cd-item {
+      background: var(--navy-gpdi);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      border: 1px solid var(--gold-primary);
+    }
+
+    .cd-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+    }
+
+    .cd-lbl {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    /* Share Section */
+    .share-section {
+      margin: 0 20px 24px;
+      padding: 20px;
+      background: #fdf5e0;
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 18px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark-red);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #d4b675;
+      border-radius: 12px;
+      font-family: 'Atkinson Hyperlegible', sans-serif;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-wa {
+      background: #1f8b4c;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Atkinson Hyperlegible', sans-serif;
+    }
+
+    .btn-copy {
+      background: var(--sky-blue);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Atkinson Hyperlegible', sans-serif;
+    }
+
+    /* RSVP / Wishes */
+    .rsvp-section {
+      margin: 0 20px 24px;
+      padding: 20px;
+      background: #ffffff;
+      border: 1px solid #ead39c;
+      border-radius: 18px;
+    }
+
+    .wish-list {
+      margin-top: 14px;
+      max-height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wish-item {
+      background: #fdf8ec;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--gold-dark);
+      font-size: 0.88rem;
+    }
+
+    /* Footer Silhouette */
+    .nativity-footer {
+      background: linear-gradient(180deg, rgba(255,250,240,0) 0%, #e7c275 100%);
+      padding: 18px 16px 24px;
+      text-align: center;
+      color: var(--text-main);
+      font-size: 0.85rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2b1d0e;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Hiasan Frame Natal */
+    .cover-box {
+      position: relative;
+      background-image: linear-gradient(rgba(255, 252, 245, 0.90), rgba(255, 252, 245, 0.90)), url('assets/frame-natal.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 54px 34px;
+    }
+
+    .invitation-wrapper {
+      background-color: var(--cream-card);
+      position: relative;
+    }
+
+    .christmas-frame-banner {
+      position: relative;
+      margin: 0 18px 22px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-image: url('assets/frame-natal.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 42px 34px;
+      box-shadow: 0 8px 24px rgba(120, 80, 20, 0.14);
+      border: 1.5px solid var(--gold-primary);
+    }
+
+    .christmas-frame-inner {
+      background: transparent;
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(217, 192, 54, 0.55);
+    }
+
+    .christmas-frame-inner h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: var(--dark-red);
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+
+    .christmas-frame-inner p {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Cover Screen -->
+  <div id="cover-overlay">
+    <div class="cover-box">
+      <img src="assets/logo-gpdi.png" alt="Logo GPdI Jemaat SION Pakujaya" class="cover-logo" />
+
+      <div style="font-weight:700; font-size:0.95rem; margin-top:4px;">Gereja Pantekosta di Indonesia</div>
+      <div style="font-weight:700; color:#000080; font-size:0.95rem;">Jemaat Sion Pakujaya</div>
+
+      <h1 class="cover-title">Undangan Natal</h1>
+      <p style="font-size:0.9rem; color:#6e5236;">Jumat, 25 Desember 2026 &bull; 17.00 WIB</p>
+
+      <div class="guest-badge">
+        <div class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i:</div>
+        <div class="guest-name" id="guest-name-display">Jemaat &amp; Tamu Undangan</div>
+      </div>
+
+      <button class="btn-gold" onclick="openInvitation()">Buka Undangan</button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Card -->
+  <main class="invitation-wrapper">
+    <header class="top-ornament">
+      <div class="logo-wrap">
+        <img src="assets/logo-gpdi.png" alt="Logo GPdI Jemaat SION Pakujaya" />
+      </div>
+      <div class="church-name">Gereja Pantekosta di Indonesia</div>
+      <div class="jemaat-name">Jemaat Sion Pakujaya</div>
+      <h2 class="hero-title">Undangan Natal</h2>
+    </header>
+
+    <section class="verse-box">
+      <p class="verse-text">“Puji dan Muliakanlah Allah”</p>
+      <p class="verse-ref">(Lukas 2:20)</p>
+    </section>
+
+
+    <!-- Hiasan Frame Natal -->
+    <section class="christmas-frame-banner" aria-label="Bingkai Ucapan Natal">
+      <div class="christmas-frame-inner">
+        <h4>Selamat Hari Natal 2026</h4>
+        <p>Kiranya kasih, damai sejahtera, dan sukacita kelahiran Kristus melimpah atas kita semua.</p>
+      </div>
+    </section>
+
+    <!-- Speaker Card -->
+    <section class="speaker-section">
+      <!-- Kolom Kiri : Gembala Sidang-->
+      <div class="speaker-photo-frame"> 
+        <span class="speaker-label">Gembala Sidang:</span>
+        <img src="assets/gembala-sidang-pdt-yefta.jpeg" alt="Pdt. Yefta Mercy Gea" />
+         <div class="speaker-name">Pdt. Yefta Mercy Gea</div>
+        </div>
+
+      <!--Kolom Kanan : Pembicara-->
+       <div class="speaker-photo-frame">
+         <span class="speaker-label">Pembicara:</span>
+        <img src="assets/pembicara-pdt-roni.jpeg" alt="Pdt. Roni Wahyono" />
+        <div class="speaker-name">Pdt. Roni Wahyono</div>
+        </div>
+
+    </section>
+
+
+    <!-- Event Schedule -->
+    <section class="details-card">
+      <div class="detail-row">
+        <div class="detail-icon">📅</div>
+        <div class="detail-label">Hari, Tanggal</div>
+        <div class="detail-value">: Jumat, 25 Desember 2026</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon">🕔</div>
+        <div class="detail-label">Pukul</div>
+        <div class="detail-value">: 17.00 WIB – selesai</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon">👕</div>
+        <div class="detail-label">Dress Code</div>
+        <div class="detail-value">: Putih (Jemaat)</div>
+      </div>
+    </section>
+    </between>
+
+    <!-- Countdown -->
+    <section class="countdown-grid" aria-label="Hitung Mundur Acara">
+      <div class="cd-item"><div class="cd-num" id="cd-days">00</div><div class="cd-lbl">Hari</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-hours">00</div><div class="cd-lbl">Jam</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-mins">00</div><div class="cd-lbl">Menit</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-secs">00</div><div class="cd-lbl">Detik</div></div>
+    </section>
+
+    <!-- Share Invitation Tool -->
+    <section class="share-section">
+      <h3 class="section-title">Bagikan Undangan Ini</h3>
+      <p class="section-sub">Ketik nama penerima undangan untuk membuat tautan khusus &amp; kirim via WhatsApp.</p>
+      <div class="input-group">
+        <input type="text" id="recipient-input" placeholder="Contoh: Bpk. Budi Santoso & Keluarga" />
+        <div class="btn-row">
+          <button class="btn-wa" onclick="shareWhatsApp()">Kirim WhatsApp</button>
+          <button class="btn-copy" onclick="copyInviteLink()">Salin Tautan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP & Wishes -->
+    <section class="rsvp-section">
+      <h3 class="section-title">Konfirmasi Kehadiran &amp; Ucapan Natal</h3>
+      <div class="input-group">
+        <input type="text" id="wish-name" placeholder="Nama Anda" />
+        <textarea id="wish-msg" rows="2" placeholder="Tulis ucapan Natal atau konfirmasi kehadiran..."></textarea>
+        <button class="btn-gold" style="width:100%;" onclick="addWish()">Kirim Ucapan</button>
+      </div>
+      <div class="wish-list" id="wish-list">
+        <div class="wish-item"><strong>Majelis GPdI Sion Pakujaya:</strong> Selamat menyambut Hari Natal 2026. Tuhan Yesus memberkati!</div>
+      </div>
+    </section>
+
+    <!-- Footer Nativity Silhouette -->
+    <footer class="nativity-footer">
+      <svg width="240" height="75" viewBox="0 0 240 75" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="120,6 123,15 132,15 125,21 127,30 120,24 113,30 115,21 108,15 117,15" fill="#9a6b1e"/>
+        <path d="M85 68 L85 38 L120 22 L155 38 L155 68" stroke="#6e4714" stroke-width="4" fill="none"/>
+        <circle cx="107" cy="48" r="5" fill="#6e4714"/>
+        <path d="M100 68 C100 56 114 56 114 68 Z" fill="#6e4714"/>
+        <circle cx="133" cy="45" r="5" fill="#6e4714"/>
+        <path d="M126 68 C126 53 140 53 140 68 Z" fill="#6e4714"/>
+        <rect x="115" y="59" width="10" height="8" rx="2" fill="#9a6b1e"/>
+        <line x1="20" y1="68" x2="220" y2="68" stroke="#6e4714" stroke-width="3"/>
+      </svg>
+      <div style="font-weight:700; margin-top:4px;">GPdI Jemaat Sion Pakujaya</div>
+      <div>Tuhan Yesus Memberkati</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Tautan undangan berhasil disalin!</div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const guestParam = params.get('to');
+    if (guestParam && guestParam.trim()) {
+      document.getElementById('guest-name-display').textContent = guestParam.trim();
+    }
+
+    function openInvitation() {
+      document.getElementById('cover-overlay').classList.add('hidden');
+    }
+
+    const eventTime = new Date('2026-12-25T17:00:00+07:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, eventTime - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function buildInviteUrl() {
+      const name = document.getElementById('recipient-input').value.trim();
+      const url = new URL(window.location.href);
+      if (name) {
+        url.searchParams.set('to', name);
+      } else {
+        url.searchParams.delete('to');
+      }
+      return { url: url.toString(), name };
+    }
+
+    function shareWhatsApp() {
+      const { url, name } = buildInviteUrl();
+      const greeting = name ? `Kepada Yth. *${name}*,` : 'Shalom,';
+      const text = `${greeting}%0A%0AKami mengundang Bapak/Ibu/Saudara/i untuk menghadiri *Ibadah Perayaan Natal GPdI Jemaat Sion Pakujaya*:%0A%0A📅 *Hari, Tanggal:* Jumat, 25 Desember 2026%0A🕔 *Pukul:* 17.00 WIB – selesai%0A🎙️ *Pembicara:* Pdt. Roni Wahyono%0A👕 *Dress Code:* Putih%0A%0ABuka undangan digital:%0A${encodeURIComponent(url)}`;
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function copyInviteLink() {
+      const { url } = buildInviteUrl();
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('Tautan undangan berhasil disalin!');
+      });
+    }
+
+    function addWish() {
+      const name = document.getElementById('wish-name').value.trim();
+      const msg = document.getElementById('wish-msg').value.trim();
+      if (!name || !msg) {
+        showToast('Mohon isi nama dan ucapan terlebih dahulu.');
+        return;
+      }
+      const list = document.getElementById('wish-list');
+      const div = document.createElement('div');
+      div.className = 'wish-item';
+      div.innerHTML = `<strong>${escapeHtml(name)}:</strong> ${escapeHtml(msg)}`;
+      list.prepend(div);
+      document.getElementById('wish-name').value = '';
+      document.getElementById('wish-msg').value = '';
+      showToast('Terima kasih atas ucapan & konfirmasinya!');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  </script>
+</body>
+</html>
