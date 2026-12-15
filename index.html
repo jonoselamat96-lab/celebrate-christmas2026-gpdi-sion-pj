@@ -679,7 +679,7 @@
     function shareWhatsApp() {
       const { url, name } = buildInviteUrl();
       const greeting = name ? `Kepada Yth. *${name}*,` : 'Shalom,';
-      const text = `${greeting}%0A%0AKami mengundang Bapak/Ibu/Saudara/i untuk menghadiri *Ibadah Perayaan Natal GPdI Jemaat Sion Pakujaya*:%0A%0A📅 *Hari, Tanggal:* Jumat, 25 Desember 2026%0A🕔 *Pukul:* 17.00 WIB – selesai%0A🎙️ *Pembicara:* Pdt. Roni Wahyono%0A👕 *Dress Code:* Putih%0A%0ABuka undangan digital:%0A${encodeURIComponent(url)}`;
+      const text = `${greeting}%0A%0AKami mengundang Bapak/Ibu/Saudara/i untuk menghadiri *Ibadah Perayaan Natal GPdI Jemaat Sion Pakujaya*:%0A%0A📅 *Hari, Tanggal:* Jumat, 25 Desember 2026%0A🕔 *Pukul:* 17.00 WIB – selesai%0A🎙️ *Pembicara:* Pdt. Roni Wahyono%0A👕 *Dress Code:* Putih (Jemaat)%0A%0ABuka undangan digital:%0A${encodeURIComponent(url)}`;
       window.open(`https://wa.me/?text=${text}`, '_blank');
     }
 
